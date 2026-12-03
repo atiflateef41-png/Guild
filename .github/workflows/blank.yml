@@ -1,0 +1,31 @@
+name: Extract GGxGlory.zip
+
+on:
+  push:
+    paths:
+      - 'GGxGlory.zip'
+  workflow_dispatch: # Allows you to also trigger this manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract GGxGlory.zip
+        run: |
+          unzip -o GGxGlory.zip -d GGxGlory/
+          rm GGxGlory.zip
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@://github.com"
+          git add .
+          git commit -m "Extract GGxGlory.zip"
+          git push
+          
